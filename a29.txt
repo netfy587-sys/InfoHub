@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Badminton Court — A Complete Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF6EC;
+    --ivory-dim:#F1EADA;
+    --ink:#16231D;
+    --ink-soft:#3C4A42;
+    --court:#123832;
+    --court-light:#1F5C4F;
+    --amber:#F2A93B;
+    --line-dark:rgba(18,56,50,0.14);
+    --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--ivory); color:var(--ink); font-family:'Hind', sans-serif; font-size:17px; line-height:1.65;}
+  h1,h2,h3,h4{font-family:'Baloo 2', sans-serif; font-weight:700; line-height:1.15;}
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+  section{position:relative;}
+
+  header{position:sticky; top:0; z-index:50; background:rgba(250,246,236,0.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line-dark);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1120px; margin:0 auto;}
+  .logo{display:flex; align-items:center; gap:10px; text-decoration:none;}
+  .logo-mark{width:36px; height:36px; border-radius:9px; background:var(--court); color:var(--amber); display:flex; align-items:center; justify-content:center; font-family:'Baloo 2'; font-weight:800; font-size:16px;}
+  .logo-text{font-family:'Baloo 2'; font-weight:700; font-size:19px; color:var(--court);}
+  nav.links{display:flex; gap:28px; font-weight:500; font-size:15px;}
+  nav.links a{text-decoration:none; color:var(--ink-soft);}
+  nav.links a:hover{color:var(--court);}
+  .menu-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .menu-toggle span{width:22px; height:2.5px; background:var(--court); border-radius:2px;}
+
+  .hero{
+    position:relative; min-height:70vh; display:flex; align-items:flex-end;
+    background:linear-gradient(180deg, rgba(10,25,22,0.25) 0%, rgba(8,20,18,0.55) 60%, rgba(6,15,13,0.88) 100%),
+      url('https://images.unsplash.com/photo-1743601587751-01dc32b707d2?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    color:#fff;
+  }
+  .hero-inner{max-width:1120px; margin:0 auto; padding:90px 24px 56px; width:100%;}
+  .hero h1{font-size:clamp(34px,5.6vw,56px); max-width:16ch;}
+  .hero p{margin-top:18px; max-width:56ch; font-size:18.5px; color:rgba(255,255,255,0.88);}
+
+  .section{padding:76px 0;}
+  .section-head{max-width:660px; margin-bottom:40px;}
+  .section-head .kicker{display:block; font-size:14px; font-weight:600; color:var(--amber); margin-bottom:8px;}
+  .dark .section-head .kicker{color:var(--amber);}
+  .section-head h2{font-size:clamp(26px,3.4vw,36px); color:var(--court);}
+  .section-head p{margin-top:12px; color:var(--ink-soft); font-size:16.5px; max-width:56ch;}
+  .dark{background:var(--court); color:var(--ivory);}
+  .dark .section-head h2{color:#fff;}
+  .dark .section-head p{color:rgba(250,246,236,0.78);}
+
+  .fact-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-dark); border:1px solid var(--line-dark); border-radius:var(--radius); overflow:hidden; margin-top:-1px;}
+  .fact{background:#fff; padding:26px 22px;}
+  .fact .num{font-family:'Baloo 2'; font-weight:800; font-size:26px; color:var(--court);}
+  .fact .lbl{font-size:14px; color:var(--ink-soft); margin-top:4px;}
+
+  .diagram-card{background:#fff; border:1px solid var(--line-dark); border-radius:18px; padding:32px; overflow-x:auto;}
+  .diagram-card svg{display:block; margin:0 auto; min-width:560px;}
+  .diagram-legend{display:grid; grid-template-columns:repeat(2,1fr); gap:10px 28px; margin-top:26px; font-size:14.5px; color:var(--ink-soft);}
+  .diagram-legend div{display:flex; gap:8px; align-items:flex-start;}
+  .diagram-legend b{color:var(--ink); font-weight:600;}
+
+  .part-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  .pcard{background:#fff; border:1px solid var(--line-dark); border-radius:var(--radius); padding:24px 26px;}
+  .pcard h3{font-size:18px; color:var(--court); margin-bottom:8px; display:flex; align-items:center; gap:10px;}
+  .pcard .tagnum{width:26px; height:26px; border-radius:7px; background:var(--ivory-dim); color:var(--court); font-family:'Baloo 2'; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .pcard p{color:var(--ink-soft); font-size:15.5px;}
+
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:52px; align-items:center;}
+  .split img{border-radius:16px; width:100%; height:400px; object-fit:cover;}
+  .split h2{font-size:clamp(24px,3.2vw,32px); margin-bottom:14px;}
+  .split ul{margin-top:18px; display:flex; flex-direction:column; gap:12px;}
+  .split li{list-style:none; display:flex; gap:10px; align-items:flex-start; font-size:15.5px;}
+  .split li b{color:var(--court); font-weight:600;}
+  .dark .split li b{color:var(--amber);}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--amber); margin-top:9px; flex-shrink:0;}
+
+  .equip-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .ecard{background:#fff; border:1px solid var(--line-dark); border-radius:var(--radius); padding:22px 20px;}
+  .ecard .ico{width:44px; height:44px; border-radius:11px; background:var(--ivory-dim); color:var(--court); display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
+  .ecard h3{font-size:16.5px; color:var(--court); margin-bottom:6px;}
+  .ecard p{font-size:14.5px; color:var(--ink-soft);}
+
+  .floor-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .flcard{background:#fff; border:1px solid var(--line-dark); border-radius:var(--radius); padding:24px 24px;}
+  .flcard h3{font-size:17.5px; color:var(--court); margin-bottom:8px;}
+  .flcard p{font-size:15px; color:var(--ink-soft);}
+  .flcard .badge{display:inline-block; font-size:12.5px; font-weight:600; padding:4px 10px; border-radius:999px; margin-bottom:12px;}
+  .badge-good{background:#E7F4EC; color:#1C6B3D;}
+  .badge-ok{background:#FDF1DD; color:#B4740F;}
+  .badge-bad{background:#FBEAE6; color:#C24A34;}
+
+  .rules-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .rcard{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:var(--radius); padding:24px;}
+  .rcard h3{font-size:17px; margin-bottom:8px; color:#fff;}
+  .rcard p{font-size:15px; color:rgba(250,246,236,0.8);}
+
+  footer{background:var(--ink); color:rgba(250,246,236,0.7); padding:34px 0;}
+  .foot-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:14px;}
+
+  @media (max-width:900px){
+    nav.links{display:none;}
+    .menu-toggle{display:flex;}
+    .fact-strip{grid-template-columns:1fr 1fr;}
+    .part-grid, .equip-grid, .floor-grid, .rules-grid{grid-template-columns:1fr 1fr;}
+    .split{grid-template-columns:1fr;}
+    .split img{height:300px;}
+  }
+  @media (max-width:600px){
+    .fact-strip, .part-grid, .equip-grid, .floor-grid, .rules-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="logo">
+      <div class="logo-mark">BC</div>
+      <div class="logo-text">Court Guide</div>
+    </a>
+    <nav class="links">
+      <a href="#dimensions">Dimensions</a>
+      <a href="#parts">Parts of the Court</a>
+      <a href="#net">Net & Flooring</a>
+      <a href="#equipment">Equipment</a>
+      <a href="#rules">How It's Played</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <h1>What a badminton court is, and how it's laid out</h1>
+    <p>A plain-language guide to the dimensions, lines, net, flooring and equipment that make up a badminton court — no jargon, just what each part is for.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="fact-strip">
+      <div class="fact"><div class="num">13.4 m</div><div class="lbl">total court length</div></div>
+      <div class="fact"><div class="num">6.1 m</div><div class="lbl">width, doubles</div></div>
+      <div class="fact"><div class="num">5.18 m</div><div class="lbl">width, singles</div></div>
+      <div class="fact"><div class="num">1.55 m</div><div class="lbl">net height at the post</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="dimensions">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Court dimensions</span>
+      <h2>The court is one size, but two widths</h2>
+      <p>Every badminton court is 13.4 m long. The width changes depending on the game: doubles matches use the full 6.1 m width, while singles matches use a narrower 5.18 m, marked by an inner set of sidelines.</p>
+    </div>
+    <div class="diagram-card">
+      <svg viewBox="0 0 610 400" xmlns="http://www.w3.org/2000/svg">
+        <!-- Doubles court outline -->
+        <rect x="50" y="90" width="510" height="232" fill="none" stroke="#123832" stroke-width="2.5"/>
+        <!-- Singles sidelines -->
+        <line x1="50" y1="107.5" x2="560" y2="107.5" stroke="#1F5C4F" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="50" y1="304.5" x2="560" y2="304.5" stroke="#1F5C4F" stroke-width="2" stroke-dasharray="6 4"/>
+        <!-- Net -->
+        <line x1="305" y1="90" x2="305" y2="322" stroke="#E8573B" stroke-width="3"/>
+        <!-- Short service lines -->
+        <line x1="230" y1="90" x2="230" y2="322" stroke="#123832" stroke-width="1.6"/>
+        <line x1="380" y1="90" x2="380" y2="322" stroke="#123832" stroke-width="1.6"/>
+        <!-- Long service line for doubles -->
+        <line x1="79" y1="90" x2="79" y2="322" stroke="#123832" stroke-width="1.6"/>
+        <line x1="531" y1="90" x2="531" y2="322" stroke="#123832" stroke-width="1.6"/>
+        <!-- Center line (each side) -->
+        <line x1="50" y1="206" x2="230" y2="206" stroke="#123832" stroke-width="1.6"/>
+        <line x1="380" y1="206" x2="560" y2="206" stroke="#123832" stroke-width="1.6"/>
+
+        <!-- length dimension -->
+        <line x1="50" y1="352" x2="560" y2="352" stroke="#3C4A42" stroke-width="1"/>
+        <line x1="50" y1="345" x2="50" y2="359" stroke="#3C4A42" stroke-width="1"/>
+        <line x1="560" y1="345" x2="560" y2="359" stroke="#3C4A42" stroke-width="1"/>
+        <text x="305" y="374" text-anchor="middle" font-family="Hind" font-size="14" fill="#3C4A42">13.4 m (total length)</text>
+
+        <!-- width dimension -->
+        <line x1="585" y1="90" x2="585" y2="322" stroke="#3C4A42" stroke-width="1"/>
+        <line x1="578" y1="90" x2="592" y2="90" stroke="#3C4A42" stroke-width="1"/>
+        <line x1="578" y1="322" x2="592" y2="322" stroke="#3C4A42" stroke-width="1"/>
+        <text x="602" y="206" text-anchor="middle" font-family="Hind" font-size="13" fill="#3C4A42" transform="rotate(90 602 206)">6.1 m (doubles width)</text>
+
+        <!-- labels -->
+        <text x="305" y="80" text-anchor="middle" font-family="Hind" font-weight="600" font-size="13" fill="#E8573B">Net</text>
+        <text x="230" y="80" text-anchor="middle" font-family="Hind" font-size="12.5" fill="#123832">Short service line</text>
+        <text x="380" y="80" text-anchor="middle" font-family="Hind" font-size="12.5" fill="#123832">Short service line</text>
+        <text x="79" y="335" text-anchor="middle" font-family="Hind" font-size="12" fill="#123832">Long service line (doubles)</text>
+        <text x="531" y="335" text-anchor="middle" font-family="Hind" font-size="12" fill="#123832">Long service line (doubles)</text>
+
+        <!-- singles indicator -->
+        <text x="140" y="103" text-anchor="middle" font-family="Hind" font-size="11.5" fill="#1F5C4F">singles sideline</text>
+      </svg>
+      <div class="diagram-legend">
+        <div><b>Solid green outline —</b> doubles boundary (6.1 m wide), used as the outer limit for all matches.</div>
+        <div><b>Dashed inner lines —</b> singles sidelines (5.18 m wide), used only in singles play.</div>
+        <div><b>Vertical line at 1.98 m from net —</b> short service line, the minimum distance a serve must travel.</div>
+        <div><b>Line 0.76 m from the back wall —</b> long service line, the doubles serving limit (singles serves can go all the way back).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="parts">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Parts of the court</span>
+      <h2>Every line on the court has a job</h2>
+      <p>The lines aren't decoration — each one marks where a serve or shot is legal, and where it isn't.</p>
+    </div>
+    <div class="part-grid">
+      <div class="pcard" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14);">
+        <h3><span class="tagnum" style="background:rgba(255,255,255,0.12); color:var(--amber);">1</span> Back boundary line</h3>
+        <p style="color:rgba(250,246,236,0.78);">Marks the very back edge of the court. In singles, a serve or shot landing beyond this line is out.</p>
+      </div>
+      <div class="pcard" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14);">
+        <h3><span class="tagnum" style="background:rgba(255,255,255,0.12); color:var(--amber);">2</span> Doubles & singles sidelines</h3>
+        <p style="color:rgba(250,246,236,0.78);">The outer sideline is used in doubles; the inner one, set in by 46 cm on each side, is used in singles.</p>
+      </div>
+      <div class="pcard" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14);">
+        <h3><span class="tagnum" style="background:rgba(255,255,255,0.12); color:var(--amber);">3</span> Short service line</h3>
+        <p style="color:rgba(250,246,236,0.78);">Set 1.98 m from the net on each side. A serve that lands before this line is a fault.</p>
+      </div>
+      <div class="pcard" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14);">
+        <h3><span class="tagnum" style="background:rgba(255,255,255,0.12); color:var(--amber);">4</span> Long service line (doubles)</h3>
+        <p style="color:rgba(250,246,236,0.78);">Set 0.76 m in from the back boundary. Doubles serves can't land beyond this line — singles serves can.</p>
+      </div>
+      <div class="pcard" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14);">
+        <h3><span class="tagnum" style="background:rgba(255,255,255,0.12); color:var(--amber);">5</span> Center line</h3>
+        <p style="color:rgba(250,246,236,0.78);">Splits each half of the court into left and right service courts, which determines which box you serve into.</p>
+      </div>
+      <div class="pcard" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14);">
+        <h3><span class="tagnum" style="background:rgba(255,255,255,0.12); color:var(--amber);">6</span> Service courts</h3>
+        <p style="color:rgba(250,246,236,0.78);">The four boxes formed by the center and short service lines — one player serves diagonally into the opposite box.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="net">
+  <div class="wrap">
+    <div class="split">
+      <img src="https://images.unsplash.com/flagged/photo-1572987337807-6174e06ba9d0?auto=format&fit=crop&w=1000&q=80" alt="Badminton being played indoors on a synthetic court">
+      <div>
+        <h2>The net, the posts, and what's underfoot</h2>
+        <p style="color:var(--ink-soft); font-size:16px;">The net divides the court exactly in half, and its height is measured at two points because a taut net naturally dips slightly in the middle.</p>
+        <ul>
+          <li><div class="dot"></div><div><b>Net height at the posts:</b> 1.55 m above the floor.</div></li>
+          <li><div class="dot"></div><div><b>Net height at the center:</b> 1.524 m — 2.6 cm lower than at the posts.</div></li>
+          <li><div class="dot"></div><div><b>Net posts:</b> placed exactly on the doubles sidelines, regardless of whether singles or doubles is being played.</div></li>
+          <li><div class="dot"></div><div><b>Net material:</b> dark-colored cord mesh, with a white tape band along the top edge.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Flooring</span>
+      <h2>What the court is actually built on</h2>
+      <p>Badminton is played on a fairly small, enclosed surface, so the flooring matters as much as the markings — it affects grip, joint impact, and how the shuttle behaves in a draft.</p>
+    </div>
+    <div class="floor-grid">
+      <div class="flcard">
+        <span class="badge badge-good">Most common (indoor)</span>
+        <h3>Synthetic PU mat</h3>
+        <p>A cushioned polyurethane mat laid over a hard base. Good shock absorption, consistent grip, and easy to maintain — the standard choice for most indoor courts today.</p>
+      </div>
+      <div class="flcard">
+        <span class="badge badge-good">Used at top level</span>
+        <h3>Sprung wooden floor</h3>
+        <p>A timber floor with a cushioned sub-frame underneath. Excellent shock absorption and used at many professional venues, but costlier to install and maintain.</p>
+      </div>
+      <div class="flcard">
+        <span class="badge badge-bad">Not recommended</span>
+        <h3>Bare concrete</h3>
+        <p>Sometimes used for casual or outdoor courts, but offers no cushioning — harder on the knees and ankles, and far more slippery when the surface is even slightly dusty.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="rules">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Indoor conditions</span>
+      <h2>Why badminton is almost always played indoors</h2>
+      <p>A shuttlecock weighs about 5 grams — even a gentle breeze changes its flight. That's the main reason serious badminton is played in enclosed halls rather than outdoors.</p>
+    </div>
+    <div class="rules-grid">
+      <div class="rcard">
+        <h3>No airflow across the court</h3>
+        <p>Fans and open windows near the court are avoided during play — even light air movement can carry the shuttle off its path.</p>
+      </div>
+      <div class="rcard">
+        <h3>Even, glare-free lighting</h3>
+        <p>Competition halls use lighting fixed well above the net, spread evenly across the court so the shuttle stays visible from every angle.</p>
+      </div>
+      <div class="rcard">
+        <h3>Clear ceiling height</h3>
+        <p>A minimum clearance of around 9 m is recommended above the court, since clears and smashes send the shuttle high into the air.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="equipment">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Equipment</span>
+      <h2>What's used on the court</h2>
+      <p>Beyond the court itself, a small set of equipment is common to every level of the game.</p>
+    </div>
+    <div class="equip-grid">
+      <div class="ecard">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L21 21"/></svg></div>
+        <h3>Racket</h3>
+        <p>Lightweight frame, usually carbon fibre, strung with thin tension-strung strings for control and power.</p>
+      </div>
+      <div class="ecard">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3"/><path d="M8 11l-2 9M16 11l2 9M9 20h6"/></svg></div>
+        <h3>Shuttlecock</h3>
+        <p>Feather shuttles (16 goose feathers on a cork base) are used at competitive level; synthetic nylon shuttles are common for practice.</p>
+      </div>
+      <div class="ecard">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3v18"/></svg></div>
+        <h3>Net & posts</h3>
+        <p>A fixed net stretched between two posts set on the doubles sidelines, at the heights described above.</p>
+      </div>
+      <div class="ecard">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16l3-9 4 2 3-6 6 13H4z"/></svg></div>
+        <h3>Non-marking shoes</h3>
+        <p>Court shoes with soft, non-marking soles built for quick lateral movement — regular running shoes grip poorly on court flooring.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>A short reference guide to badminton court layout and equipment.</div>
+    <div>Dimensions follow BWF (Badminton World Federation) standards.</div>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.querySelector('nav.links');
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.cssText += open ? '' : 'position:absolute; top:64px; left:0; right:0; background:#FAF6EC; flex-direction:column; padding:20px 24px; gap:16px; border-bottom:1px solid rgba(18,56,50,0.14);';
+  });
+</script>
+
+</body>
+</html>
